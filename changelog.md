@@ -1,5 +1,15 @@
 # Changelog
 
+## [6.6.0] - 2026-12-05
+### Added
+- **`TaskCreation.suppressDelivery`** — new optional field and builder methods that store a task as `STATUS_SENT` without delivering it, useful for reporting a task the assignee already holds (requires an assignee and cannot be combined with `isExecutedElsewhere`).
+- **`ClientOptions.headersWithoutToken`** — new method that returns request headers with any `Authorization` header removed.
+
+### Changed
+- **OAuth token requests** — `RawOauthClient` and `AsyncRawOauthClient` no longer send the configured `Authorization` header when requesting a token.
+- **`BasePage.hasNext`** — now returns true for an empty page that has a next cursor, and `SyncPagingIterable` skips empty pages instead of ending iteration early.
+- **Jackson** — `jackson-databind`, `jackson-datatype-jdk8` and `jackson-datatype-jsr310` are upgraded to 2.18.12.
+
 ## [6.5.0] - 2026-11-09
 ### Added
 - **`retryOnStatusCodes`** — new option on `LatticeBuilder`, `AsyncLatticeBuilder`, their authenticated builders, and `ClientOptions.Builder` that limits automatic retries to the given HTTP status codes instead of the default 408, 429 and 5xx.
