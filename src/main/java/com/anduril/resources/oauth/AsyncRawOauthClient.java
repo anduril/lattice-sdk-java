@@ -79,7 +79,7 @@ public class AsyncRawOauthClient {
         Request.Builder _requestBuilder = new Request.Builder()
                 .url(httpUrl.build())
                 .method("POST", body.build())
-                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .headers(Headers.of(clientOptions.headersWithoutToken(requestOptions)))
                 .addHeader("Content-Type", "application/x-www-form-urlencoded")
                 .addHeader("Accept", "application/json");
         Request okhttpRequest = _requestBuilder.build();
