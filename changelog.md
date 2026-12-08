@@ -1,5 +1,19 @@
 # Changelog
 
+## [6.6.0] - 2026-12-08
+### Added
+- **`TaskCreation.suppressDelivery`** — new optional field and builder methods that store a task with `STATUS_SENT` without delivering it, for reporting tasks the assignee already holds; it requires an assignee and cannot be combined with `isExecutedElsewhere`.
+- **`InsufficientStorageError`** — new typed exception with an `Error` body that `getObject` throws on HTTP 507, when the object exceeds the node's size limit and cannot be pulled from another node.
+- **`ClientOptions.headersWithoutToken`** — new method that returns the request headers without any `Authorization` header.
+- **`usesTokenAuth()`** — new protected hook on `LatticeBuilder` and `AsyncLatticeBuilder` that reports whether the builder authenticates with a token, which replaces every other auth scheme.
+
+### Changed
+- **`RawOauthClient` / `AsyncRawOauthClient`** — token requests no longer send the bearer token header.
+- **`uploadObject` / `getObject`** — documentation now covers the configurable node object size limit (1 GiB default, up to 100 GiB), HTTP 413 for oversized uploads, HTTP 507 responses, and how nodes pull objects they don't already store.
+
+### Fixed
+- **`BasePage.hasNext()` / `SyncPagingIterable`** — an empty page no longer ends pagination, and iteration skips empty pages to reach later pages that have items.
+
 ## [6.5.0] - 2026-11-09
 ### Added
 - **`retryOnStatusCodes`** — new option on `LatticeBuilder`, `AsyncLatticeBuilder`, their authenticated builders, and `ClientOptions.Builder` that limits automatic retries to the given HTTP status codes instead of the default 408, 429 and 5xx.

@@ -60,6 +60,8 @@ public class ObjectsClient {
 
     /**
      * Fetches an object from your environment using the objectPath path parameter.
+     * <p>The node serves objects it already stores regardless of their size. Otherwise, it pulls a full copy from another node and stores it locally before sending any object data.</p>
+     * <p>Before pulling, the node checks the object size for that path, which it also reports in the <code>Content-Length</code> header of a <code>HEAD</code> response. If that size exceeds the node's object size limit (the same limit as for uploads), the node returns HTTP 507 (<code>INSUFFICIENT_STORAGE</code>) without pulling the object. If the node doesn't know the size for that path (for example, after a recent upload to another node), it tries to pull the object without checking its size.</p>
      */
     public InputStream getObject(String objectPath) {
         return this.rawClient.getObject(objectPath).body();
@@ -67,6 +69,8 @@ public class ObjectsClient {
 
     /**
      * Fetches an object from your environment using the objectPath path parameter.
+     * <p>The node serves objects it already stores regardless of their size. Otherwise, it pulls a full copy from another node and stores it locally before sending any object data.</p>
+     * <p>Before pulling, the node checks the object size for that path, which it also reports in the <code>Content-Length</code> header of a <code>HEAD</code> response. If that size exceeds the node's object size limit (the same limit as for uploads), the node returns HTTP 507 (<code>INSUFFICIENT_STORAGE</code>) without pulling the object. If the node doesn't know the size for that path (for example, after a recent upload to another node), it tries to pull the object without checking its size.</p>
      */
     public InputStream getObject(String objectPath, RequestOptions requestOptions) {
         return this.rawClient.getObject(objectPath, requestOptions).body();
@@ -74,6 +78,8 @@ public class ObjectsClient {
 
     /**
      * Fetches an object from your environment using the objectPath path parameter.
+     * <p>The node serves objects it already stores regardless of their size. Otherwise, it pulls a full copy from another node and stores it locally before sending any object data.</p>
+     * <p>Before pulling, the node checks the object size for that path, which it also reports in the <code>Content-Length</code> header of a <code>HEAD</code> response. If that size exceeds the node's object size limit (the same limit as for uploads), the node returns HTTP 507 (<code>INSUFFICIENT_STORAGE</code>) without pulling the object. If the node doesn't know the size for that path (for example, after a recent upload to another node), it tries to pull the object without checking its size.</p>
      */
     public InputStream getObject(String objectPath, GetObjectRequest request) {
         return this.rawClient.getObject(objectPath, request).body();
@@ -81,34 +87,40 @@ public class ObjectsClient {
 
     /**
      * Fetches an object from your environment using the objectPath path parameter.
+     * <p>The node serves objects it already stores regardless of their size. Otherwise, it pulls a full copy from another node and stores it locally before sending any object data.</p>
+     * <p>Before pulling, the node checks the object size for that path, which it also reports in the <code>Content-Length</code> header of a <code>HEAD</code> response. If that size exceeds the node's object size limit (the same limit as for uploads), the node returns HTTP 507 (<code>INSUFFICIENT_STORAGE</code>) without pulling the object. If the node doesn't know the size for that path (for example, after a recent upload to another node), it tries to pull the object without checking its size.</p>
      */
     public InputStream getObject(String objectPath, GetObjectRequest request, RequestOptions requestOptions) {
         return this.rawClient.getObject(objectPath, request, requestOptions).body();
     }
 
     /**
-     * Uploads an object. The object must be 1 GiB or smaller.
+     * Uploads an object. A node's default object size limit is 1 GiB (1,073,741,824 bytes). A node can have a higher configured limit, up to 100 GiB (107,374,182,400 bytes). The limit can't be set below 1 GiB.
+     * <p>If the value of the required <code>Content-Length</code> header exceeds the node's limit, the node returns HTTP 413 (<code>CONTENT_TOO_LARGE</code>). The error message gives the limit in bytes.</p>
      */
     public PathMetadata uploadObject(String objectPath, InputStream request) {
         return this.rawClient.uploadObject(objectPath, request).body();
     }
 
     /**
-     * Uploads an object. The object must be 1 GiB or smaller.
+     * Uploads an object. A node's default object size limit is 1 GiB (1,073,741,824 bytes). A node can have a higher configured limit, up to 100 GiB (107,374,182,400 bytes). The limit can't be set below 1 GiB.
+     * <p>If the value of the required <code>Content-Length</code> header exceeds the node's limit, the node returns HTTP 413 (<code>CONTENT_TOO_LARGE</code>). The error message gives the limit in bytes.</p>
      */
     public PathMetadata uploadObject(String objectPath, InputStream request, RequestOptions requestOptions) {
         return this.rawClient.uploadObject(objectPath, request, requestOptions).body();
     }
 
     /**
-     * Uploads an object. The object must be 1 GiB or smaller.
+     * Uploads an object. A node's default object size limit is 1 GiB (1,073,741,824 bytes). A node can have a higher configured limit, up to 100 GiB (107,374,182,400 bytes). The limit can't be set below 1 GiB.
+     * <p>If the value of the required <code>Content-Length</code> header exceeds the node's limit, the node returns HTTP 413 (<code>CONTENT_TOO_LARGE</code>). The error message gives the limit in bytes.</p>
      */
     public PathMetadata uploadObject(String objectPath, byte[] request) {
         return this.rawClient.uploadObject(objectPath, request).body();
     }
 
     /**
-     * Uploads an object. The object must be 1 GiB or smaller.
+     * Uploads an object. A node's default object size limit is 1 GiB (1,073,741,824 bytes). A node can have a higher configured limit, up to 100 GiB (107,374,182,400 bytes). The limit can't be set below 1 GiB.
+     * <p>If the value of the required <code>Content-Length</code> header exceeds the node's limit, the node returns HTTP 413 (<code>CONTENT_TOO_LARGE</code>). The error message gives the limit in bytes.</p>
      */
     public PathMetadata uploadObject(String objectPath, byte[] request, RequestOptions requestOptions) {
         return this.rawClient.uploadObject(objectPath, request, requestOptions).body();

@@ -172,6 +172,8 @@ public class RawObjectsClient {
 
     /**
      * Fetches an object from your environment using the objectPath path parameter.
+     * <p>The node serves objects it already stores regardless of their size. Otherwise, it pulls a full copy from another node and stores it locally before sending any object data.</p>
+     * <p>Before pulling, the node checks the object size for that path, which it also reports in the <code>Content-Length</code> header of a <code>HEAD</code> response. If that size exceeds the node's object size limit (the same limit as for uploads), the node returns HTTP 507 (<code>INSUFFICIENT_STORAGE</code>) without pulling the object. If the node doesn't know the size for that path (for example, after a recent upload to another node), it tries to pull the object without checking its size.</p>
      */
     public LatticeHttpResponse<InputStream> getObject(String objectPath) {
         return getObject(objectPath, GetObjectRequest.builder().build());
@@ -179,6 +181,8 @@ public class RawObjectsClient {
 
     /**
      * Fetches an object from your environment using the objectPath path parameter.
+     * <p>The node serves objects it already stores regardless of their size. Otherwise, it pulls a full copy from another node and stores it locally before sending any object data.</p>
+     * <p>Before pulling, the node checks the object size for that path, which it also reports in the <code>Content-Length</code> header of a <code>HEAD</code> response. If that size exceeds the node's object size limit (the same limit as for uploads), the node returns HTTP 507 (<code>INSUFFICIENT_STORAGE</code>) without pulling the object. If the node doesn't know the size for that path (for example, after a recent upload to another node), it tries to pull the object without checking its size.</p>
      */
     public LatticeHttpResponse<InputStream> getObject(String objectPath, RequestOptions requestOptions) {
         return getObject(objectPath, GetObjectRequest.builder().build(), requestOptions);
@@ -186,6 +190,8 @@ public class RawObjectsClient {
 
     /**
      * Fetches an object from your environment using the objectPath path parameter.
+     * <p>The node serves objects it already stores regardless of their size. Otherwise, it pulls a full copy from another node and stores it locally before sending any object data.</p>
+     * <p>Before pulling, the node checks the object size for that path, which it also reports in the <code>Content-Length</code> header of a <code>HEAD</code> response. If that size exceeds the node's object size limit (the same limit as for uploads), the node returns HTTP 507 (<code>INSUFFICIENT_STORAGE</code>) without pulling the object. If the node doesn't know the size for that path (for example, after a recent upload to another node), it tries to pull the object without checking its size.</p>
      */
     public LatticeHttpResponse<InputStream> getObject(String objectPath, GetObjectRequest request) {
         return getObject(objectPath, request, null);
@@ -193,6 +199,8 @@ public class RawObjectsClient {
 
     /**
      * Fetches an object from your environment using the objectPath path parameter.
+     * <p>The node serves objects it already stores regardless of their size. Otherwise, it pulls a full copy from another node and stores it locally before sending any object data.</p>
+     * <p>Before pulling, the node checks the object size for that path, which it also reports in the <code>Content-Length</code> header of a <code>HEAD</code> response. If that size exceeds the node's object size limit (the same limit as for uploads), the node returns HTTP 507 (<code>INSUFFICIENT_STORAGE</code>) without pulling the object. If the node doesn't know the size for that path (for example, after a recent upload to another node), it tries to pull the object without checking its size.</p>
      */
     public LatticeHttpResponse<InputStream> getObject(
             String objectPath, GetObjectRequest request, RequestOptions requestOptions) {
@@ -252,6 +260,9 @@ public class RawObjectsClient {
                     case 500:
                         throw new InternalServerError(
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 507:
+                        throw new InsufficientStorageError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Error.class), response);
                 }
             } catch (JsonProcessingException ignored) {
                 // unable to map error response, throwing generic error
@@ -267,14 +278,16 @@ public class RawObjectsClient {
     }
 
     /**
-     * Uploads an object. The object must be 1 GiB or smaller.
+     * Uploads an object. A node's default object size limit is 1 GiB (1,073,741,824 bytes). A node can have a higher configured limit, up to 100 GiB (107,374,182,400 bytes). The limit can't be set below 1 GiB.
+     * <p>If the value of the required <code>Content-Length</code> header exceeds the node's limit, the node returns HTTP 413 (<code>CONTENT_TOO_LARGE</code>). The error message gives the limit in bytes.</p>
      */
     public LatticeHttpResponse<PathMetadata> uploadObject(String objectPath, InputStream request) {
         return uploadObject(objectPath, request, null);
     }
 
     /**
-     * Uploads an object. The object must be 1 GiB or smaller.
+     * Uploads an object. A node's default object size limit is 1 GiB (1,073,741,824 bytes). A node can have a higher configured limit, up to 100 GiB (107,374,182,400 bytes). The limit can't be set below 1 GiB.
+     * <p>If the value of the required <code>Content-Length</code> header exceeds the node's limit, the node returns HTTP 413 (<code>CONTENT_TOO_LARGE</code>). The error message gives the limit in bytes.</p>
      */
     public LatticeHttpResponse<PathMetadata> uploadObject(
             String objectPath, InputStream request, RequestOptions requestOptions) {
@@ -345,14 +358,16 @@ public class RawObjectsClient {
     }
 
     /**
-     * Uploads an object. The object must be 1 GiB or smaller.
+     * Uploads an object. A node's default object size limit is 1 GiB (1,073,741,824 bytes). A node can have a higher configured limit, up to 100 GiB (107,374,182,400 bytes). The limit can't be set below 1 GiB.
+     * <p>If the value of the required <code>Content-Length</code> header exceeds the node's limit, the node returns HTTP 413 (<code>CONTENT_TOO_LARGE</code>). The error message gives the limit in bytes.</p>
      */
     public LatticeHttpResponse<PathMetadata> uploadObject(String objectPath, byte[] request) {
         return uploadObject(objectPath, new ByteArrayInputStream(request));
     }
 
     /**
-     * Uploads an object. The object must be 1 GiB or smaller.
+     * Uploads an object. A node's default object size limit is 1 GiB (1,073,741,824 bytes). A node can have a higher configured limit, up to 100 GiB (107,374,182,400 bytes). The limit can't be set below 1 GiB.
+     * <p>If the value of the required <code>Content-Length</code> header exceeds the node's limit, the node returns HTTP 413 (<code>CONTENT_TOO_LARGE</code>). The error message gives the limit in bytes.</p>
      */
     public LatticeHttpResponse<PathMetadata> uploadObject(
             String objectPath, byte[] request, RequestOptions requestOptions) {
