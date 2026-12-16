@@ -26,16 +26,20 @@ public final class Mode5 {
 
     private final Optional<Integer> mode5PlatformId;
 
+    private final Optional<Mode5Mode5Nationality> mode5Nationality;
+
     private final Map<String, Object> additionalProperties;
 
     private Mode5(
             Optional<Mode5Mode5InterrogationResponse> mode5InterrogationResponse,
             Optional<Integer> mode5,
             Optional<Integer> mode5PlatformId,
+            Optional<Mode5Mode5Nationality> mode5Nationality,
             Map<String, Object> additionalProperties) {
         this.mode5InterrogationResponse = mode5InterrogationResponse;
         this.mode5 = mode5;
         this.mode5PlatformId = mode5PlatformId;
+        this.mode5Nationality = mode5Nationality;
         this.additionalProperties = additionalProperties;
     }
 
@@ -63,6 +67,16 @@ public final class Mode5 {
         return mode5PlatformId;
     }
 
+    /**
+     * @return The nationality or alliance included in the Mode 5 interrogation response. This value combined with the Mode 5
+     * Platform ID provides a unique ID for assets from the respective nation. Used in conjunction with the Mode 5
+     * platform ID it provides IFF/SIF capabilities.
+     */
+    @JsonProperty("mode5Nationality")
+    public Optional<Mode5Mode5Nationality> getMode5Nationality() {
+        return mode5Nationality;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -77,12 +91,13 @@ public final class Mode5 {
     private boolean equalTo(Mode5 other) {
         return mode5InterrogationResponse.equals(other.mode5InterrogationResponse)
                 && mode5.equals(other.mode5)
-                && mode5PlatformId.equals(other.mode5PlatformId);
+                && mode5PlatformId.equals(other.mode5PlatformId)
+                && mode5Nationality.equals(other.mode5Nationality);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.mode5InterrogationResponse, this.mode5, this.mode5PlatformId);
+        return Objects.hash(this.mode5InterrogationResponse, this.mode5, this.mode5PlatformId, this.mode5Nationality);
     }
 
     @java.lang.Override
@@ -102,6 +117,8 @@ public final class Mode5 {
 
         private Optional<Integer> mode5PlatformId = Optional.empty();
 
+        private Optional<Mode5Mode5Nationality> mode5Nationality = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -110,6 +127,7 @@ public final class Mode5 {
             mode5InterrogationResponse(other.getMode5InterrogationResponse());
             mode5(other.getMode5());
             mode5PlatformId(other.getMode5PlatformId());
+            mode5Nationality(other.getMode5Nationality());
             return this;
         }
 
@@ -156,15 +174,33 @@ public final class Mode5 {
             return this;
         }
 
+        /**
+         * <p>The nationality or alliance included in the Mode 5 interrogation response. This value combined with the Mode 5
+         * Platform ID provides a unique ID for assets from the respective nation. Used in conjunction with the Mode 5
+         * platform ID it provides IFF/SIF capabilities.</p>
+         */
+        @JsonSetter(value = "mode5Nationality", nulls = Nulls.SKIP)
+        public Builder mode5Nationality(Optional<Mode5Mode5Nationality> mode5Nationality) {
+            this.mode5Nationality = mode5Nationality;
+            return this;
+        }
+
+        public Builder mode5Nationality(Mode5Mode5Nationality mode5Nationality) {
+            this.mode5Nationality = Optional.ofNullable(mode5Nationality);
+            return this;
+        }
+
         public Mode5 build() {
-            return new Mode5(mode5InterrogationResponse, mode5, mode5PlatformId, additionalProperties);
+            return new Mode5(
+                    mode5InterrogationResponse, mode5, mode5PlatformId, mode5Nationality, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("mode5InterrogationResponse")
                     || key.equalsIgnoreCase("mode5")
-                    || key.equalsIgnoreCase("mode5PlatformId")) {
+                    || key.equalsIgnoreCase("mode5PlatformId")
+                    || key.equalsIgnoreCase("mode5Nationality")) {
                 return;
             }
             this.additionalProperties.put(key, value);

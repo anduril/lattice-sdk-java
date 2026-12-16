@@ -1,5 +1,18 @@
 # Changelog
 
+## [6.6.0] - 2026-12-14
+### Added
+- **`TaskCreation.suppressDelivery`** — new optional field and builder methods that store a task as `STATUS_SENT` without delivering it, for reporting a task the assignee already holds; it requires an assignee and cannot be combined with `isExecutedElsewhere`.
+- **`Mode5.mode5Nationality`** — new optional field that exposes the nationality or alliance from a Mode 5 interrogation response, which together with the platform ID uniquely identifies an asset, backed by the new `Mode5Mode5Nationality` enum (countries plus NATO, United Nations and International Red Cross, with a `Visitor<T>` interface and an `UNKNOWN` fallback).
+- **`InsufficientStorageError`** — new typed exception with an `Error` body, thrown by `getObject` on HTTP 507 when the requested object exceeds the node's object size limit.
+- **`ClientOptions.headersWithoutToken`** — new method that returns the resolved request headers without the `Authorization` header, alongside a new protected `usesTokenAuth()` hook on `LatticeBuilder` and `AsyncLatticeBuilder` that reports whether the builder authenticates with a bearer token.
+
+### Changed
+- **`RawOauthClient` / `AsyncRawOauthClient`** — token requests no longer send the existing bearer token header.
+- **`BasePage.hasNext()` / `SyncPagingIterable`** — `hasNext()` no longer returns `false` for empty pages, and iteration now skips empty pages that are followed by pages with items.
+- **`getObject` / `uploadObject`** — documentation now states that node object size limits default to 1 GiB and can be configured up to 100 GiB, with oversized uploads returning HTTP 413 and oversized pulls returning HTTP 507.
+- **Jackson dependencies** — bumped to 2.18.12.
+
 ## [6.5.0] - 2026-11-09
 ### Added
 - **`retryOnStatusCodes`** — new option on `LatticeBuilder`, `AsyncLatticeBuilder`, their authenticated builders, and `ClientOptions.Builder` that limits automatic retries to the given HTTP status codes instead of the default 408, 429 and 5xx.
